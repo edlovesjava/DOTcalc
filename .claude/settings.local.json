@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(git submodule add:*)",
+      "Bash(arduino-cli compile:*)",
+      "Bash(arduino-cli board list:*)",
+      "Bash(wmic:*)",
+      "Bash(powershell \"Get-WMIObject Win32_SerialPort | Select DeviceID,Description\")"
+    ]
+  }
+}

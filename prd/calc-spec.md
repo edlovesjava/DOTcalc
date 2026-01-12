@@ -34,11 +34,16 @@ A binary calculator for the DOTplatform 8x8 LED display. Performs operations on 
 |-----|---------|
 | 0   | Register A (8 bits) |
 | 1   | Register B (8 bits) |
-| 2-3 | (spacer) |
-| 4   | Flags: C Z S O (right to left) |
-| 5-7 | Operation indicator sprite (3 rows, 3x3 left-justified) |
+| 2   | (reserved) |
+| 3   | (reserved - stack depth indicator) |
+| 4   | (reserved - memory address indicator) |
+| 5   | Flags (cols 0-3) + Operation sprite row 1 (cols 5-7) |
+| 6   | Operation sprite row 2 |
+| 7   | Operation sprite row 3 |
 
 ## Status Flags
+
+Displayed on row 5 (right side), alongside operation sprite (left side).
 
 | Flag | Column | Description | Set When |
 |------|--------|-------------|----------|

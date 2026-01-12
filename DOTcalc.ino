@@ -7,6 +7,7 @@
  */
 
 #include <DotPlatform.h>
+#include <Arduino.h>
 
 // States
 #define STATE_INPUT      0
@@ -38,7 +39,7 @@
 uint8_t regA = 0;
 uint8_t regB = 0;
 
-// Flags (displayed on row 4, right to left)
+// Flags (displayed on row 5, right to left)
 bool flagC = false;  // Carry (col 0, far right)
 bool flagZ = false;  // Zero (col 1)
 bool flagS = false;  // Sign (col 2)
@@ -335,11 +336,12 @@ void drawOperationSprite() {
     }
   }
 
-  // Show flags on row 4 (right to left: C, Z, S, O)
-  if (flagC) Dot.display.setPixel(0, 4, ON);  // Carry - far right
-  if (flagZ) Dot.display.setPixel(1, 4, ON);  // Zero
-  if (flagS) Dot.display.setPixel(2, 4, ON);  // Sign
-  if (flagO) Dot.display.setPixel(3, 4, ON);  // Overflow
+  // Show flags on row 5 (right to left: C, Z, S, O)
+  // Flags on right side, sprite on left side - they don't overlap
+  if (flagC) Dot.display.setPixel(0, 5, ON);  // Carry - far right
+  if (flagZ) Dot.display.setPixel(1, 5, ON);  // Zero
+  if (flagS) Dot.display.setPixel(2, 5, ON);  // Sign
+  if (flagO) Dot.display.setPixel(3, 5, ON);  // Overflow
 }
 
 // --- Animation ---
